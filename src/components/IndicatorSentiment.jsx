@@ -15,11 +15,18 @@ function SentimentBar({ label, value, delay }) {
 
   return (
     <div className="mb-3.5">
+      {/* label + value row */}
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-[11px] text-gray-400 font-medium tracking-wide">{label}</span>
-        <span className="text-[10px] font-bold" style={{ color: main }}>{value.toFixed(1)}</span>
+        <span
+          className="text-[10px] font-bold tabular-nums"
+          style={{ color: main }}
+        >
+          {value.toFixed(1)}
+        </span>
       </div>
 
+      {/* thin bar */}
       <div className="bar-track" style={{ height: 18 }}>
         <div
           className="sentiment-bar-fill"
@@ -30,19 +37,22 @@ function SentimentBar({ label, value, delay }) {
             boxShadow: `0 0 10px ${main}35`,
           }}
         >
-          <span className="text-[10px] font-bold text-white relative z-10"
-            style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>
+          <span
+            className="text-[10px] font-bold text-white relative z-10"
+            style={{ textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}
+          >
             {value.toFixed(1)}
           </span>
         </div>
       </div>
 
+      {/* segmented tick track */}
       <div className="tick-track">
         {Array.from({ length: TICK_COUNT }).map((_, i) => (
           <div
             key={i}
             className={`tick-seg${i < activeTicks ? ' lit' : ''}`}
-            style={i < activeTicks ? { background: `${main}55` } : {}}
+            style={i < activeTicks ? { background: `${main}50` } : {}}
           />
         ))}
       </div>

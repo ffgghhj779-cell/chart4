@@ -33,7 +33,7 @@ body {
   padding: 22px 24px 18px;
   position: relative;
   transition: box-shadow 0.35s ease, border-color 0.35s ease;
-  overflow: hidden;
+  /* NO overflow:hidden here — it clips the SVG gauge needle/glow */
 }
 
 .dash-card::before {
@@ -74,7 +74,7 @@ body {
 .bar-track {
   background: #1a2030;
   border-radius: 6px;
-  overflow: hidden;
+  overflow: hidden;   /* keep here — clips bar-fill animation correctly */
   position: relative;
   border: 1px solid #21262d;
 }
@@ -196,3 +196,42 @@ body {
   animation: livePulse 2s ease-in-out infinite;
   flex-shrink: 0;
 }
+
+/* ─── Mobile Responsiveness ─── */
+@media (max-width: 640px) {
+  .dash-card {
+    padding: 16px 16px 14px;
+    border-radius: 12px;
+  }
+
+  .card-title {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+  }
+
+  .gauge-svg {
+    max-height: 210px;
+  }
+
+  .bar-label {
+    font-size: 10.5px;
+  }
+
+  .bar-track {
+    border-radius: 5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .dash-card {
+    padding: 14px 13px 12px;
+  }
+}
+
+/* ─── Gauge SVG container never overflows card ─── */
+.gauge-svg {
+  max-width: 100%;
+  height: auto;
+}
+

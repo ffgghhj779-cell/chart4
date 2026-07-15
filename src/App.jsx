@@ -10,26 +10,29 @@ function CardTitle({ children }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0d0f12] px-4 py-6 sm:px-6 lg:px-8 font-inter">
-      {/* ── Max-width container ── */}
-      <div className="max-w-[1100px] mx-auto">
+    <div className="min-h-screen bg-[#0d0f12] font-inter">
+      {/* ── outer padding ── */}
+      <div className="max-w-[1120px] mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-7">
 
         {/* ── Header ── */}
         <Header />
 
         {/* ── 2×2 Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
 
-          {/* TOP LEFT — Fear & Greed Index */}
+          {/* TOP LEFT — Fear & Greed */}
           <div className="dash-card fade-up fade-up-1">
             <CardTitle>Fear &amp; Greed Index</CardTitle>
-            <FearGreedGauge />
+            {/* wrapper prevents card border-radius from clipping SVG overflow */}
+            <div className="w-full">
+              <FearGreedGauge />
+            </div>
           </div>
 
           {/* TOP RIGHT — Indicator Weights */}
           <div className="dash-card fade-up fade-up-2 flex flex-col">
             <CardTitle>Indicator Weights</CardTitle>
-            <div className="flex-1 flex items-center justify-center">
+            <div className="flex-1 flex items-center justify-center min-h-[260px] sm:min-h-0">
               <DonutChart />
             </div>
           </div>
@@ -49,9 +52,17 @@ export default function App() {
         </div>
 
         {/* ── Footer ── */}
-        <footer className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 px-1">
-          <p className="text-[10px] text-gray-600 tracking-wide">
-            Data sourced from <span className="text-gray-500">unusualwhales.com</span>
+        <footer className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-2 px-1 pb-2">
+          <p className="text-[10px] text-gray-700 tracking-wide">
+            Data sourced from{' '}
+            <a
+              href="https://unusualwhales.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-500 hover:text-gray-300 transition-colors"
+            >
+              unusualwhales.com
+            </a>
           </p>
           <p className="text-[10px] text-gray-700 tracking-wide">
             Market Sentiment Dashboard &copy; {new Date().getFullYear()}
