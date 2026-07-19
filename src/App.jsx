@@ -3,6 +3,8 @@ import FearGreedGauge from './components/FearGreedGauge';
 import DonutChart from './components/DonutChart';
 import CategoryBreakdown from './components/CategoryBreakdown';
 import IndicatorSentiment from './components/IndicatorSentiment';
+import CommodityTicker from './components/CommodityTicker';
+import CommoditiesSection from './components/CommoditiesSection';
 
 function CardTitle({ children }) {
   return <div className="card-title">{children}</div>;
@@ -11,19 +13,20 @@ function CardTitle({ children }) {
 export default function App() {
   return (
     <div className="min-h-screen bg-[#0d0f12] font-inter">
-      {/* ── outer padding ── */}
       <div className="max-w-[1120px] mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-7">
 
         {/* ── Header ── */}
         <Header />
 
-        {/* ── 2×2 Grid ── */}
+        {/* ── Commodity Ticker Strip ── */}
+        <CommodityTicker />
+
+        {/* ── 2×2 Sentiment Grid ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
 
           {/* TOP LEFT — Fear & Greed */}
           <div className="dash-card fade-up fade-up-1">
             <CardTitle>Fear &amp; Greed Index</CardTitle>
-            {/* wrapper prevents card border-radius from clipping SVG overflow */}
             <div className="w-full">
               <FearGreedGauge />
             </div>
@@ -51,8 +54,11 @@ export default function App() {
 
         </div>
 
+        {/* ── Commodities Section ── */}
+        <CommoditiesSection />
+
         {/* ── Footer ── */}
-        <footer className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-2 px-1 pb-2">
+        <footer className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 px-1 pb-2">
           <p className="text-[10px] text-gray-700 tracking-wide">
             Data sourced from{' '}
             <a
